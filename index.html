@@ -2,261 +2,42 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <title>Poster Game Landscape - Deep Space Runner 3D</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Space Runner 3D - Poster</title>
     <style>
-        @page {
-            size: A4 landscape;
-            margin: 0;
-            background-color: #020208;
-        }
-        *, *::before, *::after {
-            box-sizing: border-box;
+        * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
         }
         body {
-            width: 297mm;
-            height: 210mm;
-            background-color: #020208;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            color: #ffffff;
-            position: relative;
+            background-color: #0b0f19;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
             overflow: hidden;
         }
-
-        /* Background Visual Art / Starfield & Space Effect */
-        .bg-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .poster-container {
             width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 70% 40%, #1e1b4b 0%, #090d16 50%, #020208 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
-
-        .star {
-            position: absolute;
-            background-color: #ffffff;
-            border-radius: 50%;
-            opacity: 0.8;
-        }
-
-        /* Decorative Grid / Neon Lines */
-        .grid-line {
-            position: absolute;
-            bottom: 0;
-            left: -20%;
-            width: 140%;
-            height: 40%;
-            background: linear-gradient(to top, rgba(56, 189, 248, 0.15) 1px, transparent 1px),
-                        linear-gradient(to right, rgba(56, 189, 248, 0.15) 1px, transparent 1px);
-            background-size: 30px 30px;
-            transform: perspective(300px) rotateX(60deg);
-        }
-
-        /* Spaceship Art (SVG Centered) */
-        .ship-container {
-            position: absolute;
-            top: 15%;
-            left: 32%;
-            width: 380px;
-            height: 380px;
-            z-index: 2;
-        }
-
-        /* Overlay Layout Structure */
-        .left-panel {
-            position: absolute;
-            top: 35mm;
-            left: 20mm;
-            width: 120mm;
-            z-index: 5;
-        }
-
-        .tagline {
-            font-size: 14pt;
-            font-weight: 800;
-            letter-spacing: 4px;
-            color: #38bdf8;
-            text-transform: uppercase;
-            margin-bottom: 8px;
-        }
-
-        .main-title {
-            font-size: 42pt;
-            font-weight: 900;
-            line-height: 1.05;
-            color: #ffffff;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 25px;
-        }
-
-        .main-title span {
-            color: #38bdf8;
-        }
-
-        .badge-list {
-            margin-top: 15px;
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(15, 23, 42, 0.85);
-            border: 1px solid rgba(56, 189, 248, 0.6);
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 10pt;
-            font-weight: bold;
-            color: #facc15;
-            letter-spacing: 1px;
-            margin-right: 8px;
-            margin-bottom: 10px;
-        }
-
-        /* Watermark Panel (Right Side Bottom) */
-        .right-panel {
-            position: absolute;
-            bottom: 25mm;
-            right: 20mm;
-            width: 105mm;
-            z-index: 5;
-        }
-
-        .watermark-card {
-            background: rgba(8, 12, 28, 0.9);
-            border: 2px solid rgba(56, 189, 248, 0.6);
-            border-radius: 16px;
-            padding: 20px 24px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-        }
-
-        .wm-table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .wm-table td {
-            padding: 6px 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        }
-
-        .wm-table tr:last-child td {
-            border-bottom: none;
-        }
-
-        .wm-label {
-            font-size: 9pt;
-            color: #94a3b8;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        .wm-val {
-            font-size: 13pt;
-            font-weight: bold;
-            color: #ffffff;
-            text-align: right;
-        }
-
-        .wm-val.highlight {
-            color: #38bdf8;
-        }
-
-        .wm-val.teacher {
-            color: #facc15;
-        }
-
-        .footer-credit {
-            position: absolute;
-            bottom: 10mm;
-            left: 20mm;
-            font-size: 9pt;
-            color: #64748b;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            z-index: 5;
+        img {
+            max-width: 100%;
+            max-height: 100vh;
+            object-fit: contain;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
     </style>
 </head>
 <body>
 
-    <div class="bg-canvas">
-        <!-- Star particles -->
-        <div class="star" style="top: 15%; left: 10%; width: 3px; height: 3px;"></div>
-        <div class="star" style="top: 25%; left: 45%; width: 2px; height: 2px;"></div>
-        <div class="star" style="top: 10%; left: 80%; width: 4px; height: 4px;"></div>
-        <div class="star" style="top: 65%; left: 15%; width: 2px; height: 2px;"></div>
-        <div class="star" style="top: 70%; left: 55%; width: 3px; height: 3px;"></div>
-        <div class="star" style="top: 30%; left: 90%; width: 2px; height: 2px;"></div>
-        <div class="star" style="top: 85%; left: 85%; width: 3px; height: 3px;"></div>
-    </div>
-
-    <div class="grid-line"></div>
-
-    <!-- Sci-Fi Fighter Jet Graphic -->
-    <div class="ship-container">
-        <svg width="380" height="380" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Glowing Engine Flame -->
-            <polygon points="100,165 92,195 100,185 108,195" fill="#38bdf8" />
-            <polygon points="100,165 95,185 100,178 105,185" fill="#ffffff" />
-            
-            <!-- Wings Left & Right -->
-            <polygon points="100,60 25,145 50,155 100,130" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            <polygon points="100,60 175,145 150,155 100,130" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
-            
-            <!-- Main Body -->
-            <polygon points="100,20 82,120 100,160 118,120" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
-            <polygon points="100,20 100,160 118,120" fill="#0369a1"/>
-            
-            <!-- Cockpit Glass -->
-            <ellipse cx="100" cy="80" rx="10" ry="25" fill="#38bdf8" opacity="0.8"/>
-            <ellipse cx="98" cy="75" rx="4" ry="12" fill="#ffffff" opacity="0.6"/>
-            
-            <!-- Wing Laser Tips -->
-            <line x1="25" y1="145" x2="25" y2="120" stroke="#facc15" stroke-width="2"/>
-            <line x1="175" y1="145" x2="175" y2="120" stroke="#facc15" stroke-width="2"/>
-        </svg>
-    </div>
-
-    <!-- Title & Features -->
-    <div class="left-panel">
-        <div class="tagline">Interactive 3D WebGL Game</div>
-        <div class="main-title">DEEP SPACE<br><span>RUNNER 3D</span></div>
-        <div class="badge-list">
-            <span class="badge">&#8734; INFINITE SCORE</span>
-            <span class="badge">&#129302; VS AI BOT</span>
-            <span class="badge">&#128101; DUO MODE</span>
-        </div>
-    </div>
-
-    <!-- Watermark Card -->
-    <div class="right-panel">
-        <div class="watermark-card">
-            <table class="wm-table">
-                <tr>
-                    <td class="wm-label">DEVELOPER</td>
-                    <td class="wm-val highlight">NarevaRanovP</td>
-                </tr>
-                <tr>
-                    <td class="wm-label">KELAS & JURUSAN</td>
-                    <td class="wm-val">XII RPL 2</td>
-                </tr>
-                <tr>
-                    <td class="wm-label">SEKOLAH</td>
-                    <td class="wm-val">SMKN 1 SANDEN</td>
-                </tr>
-                <tr>
-                    <td class="wm-label">GURU PEMBIMBING</td>
-                    <td class="wm-val teacher">BAPAK HENDRATMOKO, S.Si</td>
-                </tr>
-            </table>
-        </div>
-    </div>
-
-    <div class="footer-credit">
-        SMK NEGERI 1 SANDEN &bull; REKAYASA PERANGKAT LUNAK &bull; 2026
+    <div class="poster-container">
+        <!-- Ganti "poster.png" dengan nama file gambar yang Anda upload ke GitHub -->
+        <img src="poster.png" alt="Poster Deep Space Runner 3D">
     </div>
 
 </body>
